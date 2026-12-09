@@ -15,3 +15,98 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Inforisen frontend guidance
+
+## Project context
+
+- This repository is a single-page Inforisen marketing site: implement the Home page only unless the user expands scope.
+- Stack: Next.js App Router, React, strict TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, and ESLint.
+- The main visual reference is `../docs/design/Home.png` (3329 × 32768 pixels). The supplied Figma design is at https://www.figma.com/design/NIChZk7n6C3YJSTqZdv4od/inforisen-frontend-tast---intern-?node-id=1-9521.
+- The screenshot is a desktop raster export, not a responsive specification or proof of the original Figma frame dimensions. Figma Inspect access has been restricted. Do not claim exact layer properties, component names, or font metadata without obtaining them from the source.
+- Do not implement the Home page until the user explicitly approves implementation.
+
+## Design reference and tokens
+
+- Preserve the screenshot's dark, near-black background, warm orange accents, charcoal surfaces, light text, rounded cards, and restrained orange glow. Do not add sections or visual elements that are absent from the reference.
+- `src/app/globals.css` contains the current CSS-variable and Tailwind/shadcn theme. Reuse its tokens rather than duplicating values:
+  - Brand: `--brand-orange` `#FE711F`; `--brand-orange-light` `#FF8A3D`.
+  - Background/surfaces: `--page-background` `#000000`, `--surface` `#0D0D0D`, `--surface-raised` `#121212`, `--surface-warm` `#231F20`.
+  - Text: `--text-primary` `#F7F2F2`, `--text-muted` `#B4B3B3`; warm border `--border-warm` `#331C0C`.
+  - Layout: `--layout-content-width` `87.5rem`; `--layout-page-gutter` and `--layout-section-space` are fluid.
+- The palette's primary orange and common dark/light colors were sampled from the screenshot. Gradients, glows, text antialiasing, shadows, radii, dimensions, and spacing values cannot be exactly reconstructed from the raster; treat those as implementation estimates and tune against the reference.
+- Geist Sans and Geist Mono are loaded with `next/font` in `src/app/layout.tsx`. Their use is provisional: the exact design font is not verified. Do not describe Geist as the confirmed Figma font.
+- Use the existing Tailwind breakpoints and theme tokens. Do not introduce a second design-token source or new breakpoints without a demonstrated need.
+
+## Home page section order
+
+Implement only the sections visible in the reference, in this order:
+
+1. Header and navigation
+2. Hero with call to action and artwork
+3. Growth metrics
+4. Platform/service showcase
+5. “How it works” steps
+6. Payment methods
+7. Key features
+8. Audience/benefit accordion
+9. Testimonials
+10. Country-focused content
+11. FAQ
+12. Blog cards
+13. Payment marks and footer
+
+Transcribe text and labels from the available source; do not make up copy, data, links, or extra sections. Confirm uncertain interaction details against the reference before implementing them.
+
+## Component architecture
+
+- Keep `src/app/page.tsx` as the route-level composition and default to React Server Components.
+- Put shared site chrome in `src/components/layout/` (`site-header.tsx`, `site-footer.tsx`).
+- Put substantial Home-only sections in `src/components/home/`, for example `home-hero.tsx`, `metrics-section.tsx`, `platform-showcase-section.tsx`, `how-it-works-section.tsx`, `payment-methods-section.tsx`, `features-section.tsx`, `audience-benefits-section.tsx`, `testimonials-section.tsx`, `country-content-section.tsx`, `faq-section.tsx`, and `blog-section.tsx`.
+- Prefer section-level components over components for every small HTML element. Co-locate one-off markup with its section. Extract shared cards or logo groups only when there is real reuse.
+- Use data-driven, typed item arrays for repeated content when that improves clarity (for example `Metric[]`, `Step[]`, `Feature[]`, `FaqItem[]`, and `BlogPost[]`). Add `src/types/home.ts` or `src/lib/home-content.ts` only if shared types/content make them useful.
+- Reuse the existing `src/components/ui/button.tsx` for buttons. Add shadcn components only when a specific design interaction needs them; do not install or generate the entire component library.
+- Keep any client-side behavior narrowly scoped: mobile menu state, an interactive accordion, or an animation wrapper should not force the entire page into a client component.
+
+## Responsive behavior
+
+Only a desktop reference is available. Responsive behavior below is an implementation strategy, not a claim about unseen Figma layouts:
+
+- Keep the page's section order and visual identity at every viewport.
+- Header: preserve the full desktop navigation when space permits; on narrow screens use an accessible menu if required and retain a clear primary CTA.
+- Hero: preserve the reference's text/artwork relationship on wide screens; reduce gaps and artwork scale on tablet; stack copy, CTA, and artwork on mobile.
+- Metrics, platform items, and feature cards: reduce grid columns at tablet widths; stack or use a legible compact grid on mobile.
+- Steps: retain order and alignment on desktop; wrap at tablet widths; stack vertically on mobile.
+- Payment marks: keep groups aligned on desktop and allow wrapping on smaller screens without horizontal overflow.
+- Accordion and FAQ: allow full-width panels and comfortable touch targets on small screens; preserve accessible keyboard and focus behavior.
+- Testimonials and blog cards: reduce columns as width narrows and stack on mobile. Do not add a carousel unless the reference confirms one.
+- Country content and footer: preserve content order, wrap groups, and stack sub-content at narrow widths.
+- Test at representative wide desktop, tablet, and mobile viewports. Prevent horizontal scrolling and preserve readable type and touch target sizes.
+
+## Animation and interaction
+
+- Use the installed Framer Motion only where motion supports the design or usability: a restrained hero entrance or a small number of section reveals are candidates, not requirements.
+- Prefer CSS transitions for ordinary hover/focus feedback. Do not animate every repeated card or block.
+- Use client components only for motion/interaction that requires them; keep content and page composition server-rendered where possible.
+- Respect `prefers-reduced-motion`; content and actions must remain visible and usable with motion disabled.
+- Keep navigation, accordions, and FAQ controls semantic, keyboard-operable, and labeled. Do not assume carousel or accordion behavior beyond what the reference shows.
+
+## Asset inventory and handling
+
+- Available design reference: `../docs/design/Home.png`. The original Figma source is available through the URL above, but inspect/export access is currently limited.
+- The app's `public/` directory currently contains generic starter SVGs (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, and `window.svg`), not Inforisen artwork.
+- No dedicated brand logo, hero artwork, platform/service graphics, payment marks, country visuals, or blog images were found in the app's public assets. Source approved original assets from Figma/client materials before substituting anything; never use arbitrary graphics as replacements.
+- Use `next/image` for raster content where appropriate, preserve intrinsic aspect ratios, provide meaningful alt text (or empty alt for decorative images), and use SVGs/logos from approved source assets.
+- Do not infer standalone original assets or exact font files from the flattened screenshot. Track missing assets rather than inventing them.
+
+## Implementation sequence and quality
+
+1. Obtain/confirm source assets and transcribe the reference content.
+2. Compose the page and shared header/footer in the correct section order.
+3. Implement section layouts and repeated content with strict TypeScript.
+4. Add only the interactions shown in the reference, with accessible behavior.
+5. Implement responsive layouts from desktop down and compare rendered output to the screenshot.
+6. Add restrained motion only where justified and verify reduced-motion behavior.
+7. Run the relevant project checks: `npm run lint`, `npm run typecheck`, and `npm run build`.
+
+Follow existing project conventions, preserve unrelated work, avoid unnecessary dependencies/abstractions, and do not deploy without explicit instruction.
