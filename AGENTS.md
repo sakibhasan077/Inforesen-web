@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-<!-- END:nextjs-agent-rules -->
+<!-- END:nextjs-agent-rules  #F7F2F2-->
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 
@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
-<!-- END:nextjs-agent-upgrade -->
+<!-- END:nextjs-agent-upgrade  -->
 
 # Inforisen frontend guidance
 
@@ -57,6 +57,12 @@ Implement only the sections visible in the reference, in this order:
 13. Payment marks and footer
 
 Transcribe text and labels from the available source; do not make up copy, data, links, or extra sections. Confirm uncertain interaction details against the reference before implementing them.
+
+## Current Navbar implementation
+
+- The active route currently renders `src/components/layout/navbar.tsx` only.
+- Theme toggle artwork is in `public/images/theme-desert.webp` and `public/images/theme-sun.webp`.
+- The theme control is visual-only and must not add click, theme-state, or local-storage behavior. Keep it 62x32px with the sun icon 28x28px at left 32px and top 2px.
 
 ## Component architecture
 
@@ -110,3 +116,21 @@ Only a desktop reference is available. Responsive behavior below is an implement
 7. Run the relevant project checks: `npm run lint`, `npm run typecheck`, and `npm run build`.
 
 Follow existing project conventions, preserve unrelated work, avoid unnecessary dependencies/abstractions, and do not deploy without explicit instruction.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
