@@ -1,4 +1,5 @@
 import { SmmPanelServicesIntro } from "./smm-panel-services-intro";
+import { SmmFacebookShowcase } from "./smm-facebook-showcase";
 import { SmmPlatformSelector } from "./smm-platform-selector";
 
 export default function SmmPanelServices() {
@@ -6,6 +7,7 @@ export default function SmmPanelServices() {
     <>
       <SmmPanelServicesIntro />
       <SmmPlatformSelector />
+      <SmmFacebookShowcase />
     </>
   );
 }

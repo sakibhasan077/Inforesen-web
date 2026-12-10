@@ -65,7 +65,7 @@ Transcribe text and labels from the available source; do not make up copy, data,
 - The Global Growth section contains the “Global Leader in SMM” badge, “#1 Global Growth Platform” title, social media expertise callout, company description, and “Get In Touch” link. The reference does not show a ™ glyph in the heading.
 - Use `public/images/streamline_star-2-solid.png` for its decorative sparkles; it is a 56 × 56 transparent orange PNG.
 - The Counter Statistics section contains six cards in a centered 4+2 desktop grid and the “Starting Prices” CTA linking to `#services`. Preserve the reference labels/values and icon mapping in `counter-statistics-section.tsx`; `animated-counter-value.tsx` provides in-view count-up and respects reduced motion.
-- `SmmPanelServices` follows Counter Statistics and composes `SmmPanelServicesIntro` (`src/components/home/smm-panel-services-intro.tsx`) with the interactive `SmmPlatformSelector` (`src/components/home/smm-platform-selector.tsx`). The intro supplies the `#services` anchor, and the platform selector uses icons from `public/images/platform-social-icon/`; the feature content panel is not implemented yet.
+- `SmmPanelServices` follows Counter Statistics and composes `SmmPanelServicesIntro` (`src/components/home/smm-panel-services-intro.tsx`), the interactive `SmmPlatformSelector` (`src/components/home/smm-platform-selector.tsx`), and the Facebook showcase card (`src/components/home/smm-facebook-showcase.tsx`). The intro supplies the `#services` anchor; the selector uses icons from `public/images/platform-social-icon/`.
 
 ## Current Navbar implementation
 
