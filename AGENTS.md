@@ -61,11 +61,11 @@ Transcribe text and labels from the available source; do not make up copy, data,
 
 ### Implemented Home sections
 
-- The route currently renders the Navbar, Hero, `GlobalGrowthSection` (`src/components/home/global-growth-section.tsx`), and `CounterStatisticsSection` (`src/components/home/counter-statistics-section.tsx`). Continue only when the user requests the next section.
+- The route currently renders the Navbar, Hero, `GlobalGrowthSection` (`src/components/home/global-growth-section.tsx`), `CounterStatisticsSection` (`src/components/home/counter-statistics-section.tsx`), and `SmmPanelServices` (`src/components/home/smm-panel-services.tsx`). Continue only when the user requests the next section.
 - The Global Growth section contains the “Global Leader in SMM” badge, “#1 Global Growth Platform” title, social media expertise callout, company description, and “Get In Touch” link. The reference does not show a ™ glyph in the heading.
 - Use `public/images/streamline_star-2-solid.png` for its decorative sparkles; it is a 56 × 56 transparent orange PNG.
 - The Counter Statistics section contains six cards in a centered 4+2 desktop grid and the “Starting Prices” CTA linking to `#services`. Preserve the reference labels/values and icon mapping in `counter-statistics-section.tsx`; `animated-counter-value.tsx` provides in-view count-up and respects reduced motion.
-- `SmmPanelServicesIntro` (`src/components/home/smm-panel-services-intro.tsx`) follows Counter Statistics and supplies the `#services` anchor. It uses `sparkling-for-dark.png` and the supplied asset named `sparkling-for-lignt.png` for its theme-specific decorative sparkle. The platform tabs and feature panel are not implemented yet.
+- `SmmPanelServices` follows Counter Statistics and composes `SmmPanelServicesIntro` (`src/components/home/smm-panel-services-intro.tsx`) with the interactive `SmmPlatformSelector` (`src/components/home/smm-platform-selector.tsx`). The intro supplies the `#services` anchor, and the platform selector uses icons from `public/images/platform-social-icon/`; the feature content panel is not implemented yet.
 
 ## Current Navbar implementation
 
