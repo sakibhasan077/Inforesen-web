@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
@@ -25,6 +26,19 @@ export function ThemeToggle({ sizes }: { sizes: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
+  function toggleTheme() {
+    const nextTheme = isDark ? "light" : "dark";
+
+    if (!document.startViewTransition) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    document.startViewTransition(() => {
+      flushSync(() => setTheme(nextTheme));
+    });
+  }
+
   return (
     <button
       type="button"
@@ -36,7 +50,7 @@ export function ThemeToggle({ sizes }: { sizes: string }) {
           : "Theme selection"
       }
       className="relative block h-8 w-15.5 shrink-0 cursor-pointer overflow-hidden rounded-full border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={toggleTheme}
     >
       <Image
         src="/images/theme-desert.webp"
