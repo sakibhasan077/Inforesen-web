@@ -62,7 +62,7 @@ Transcribe text and labels from the available source; do not make up copy, data,
 
 - The active route currently renders `src/components/layout/navbar.tsx` only.
 - Theme toggle artwork is in `public/images/theme-desert.webp` and `public/images/theme-sun.webp`.
-- The theme control is visual-only and must not add click, theme-state, or local-storage behavior. Keep it 62x32px with the sun icon 28x28px at left 32px and top 2px.
+- Theme switching uses `next-themes` through `src/components/providers/theme-provider.tsx`; dark/light palettes are in `src/app/globals.css`, and the custom toggle uses the original `public/images/theme-desert.webp` and `public/images/theme-sun.webp` assets.
 
 ## Component architecture
 
