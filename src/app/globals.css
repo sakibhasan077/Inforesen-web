@@ -181,6 +181,15 @@
     padding-block: clamp(4.5rem, 7vw, 8rem);
   }
 
+  .home-hero-surface {
+    background: linear-gradient(
+      180deg,
+      var(--page-background) 0%,
+      var(--page-background) 72%,
+      var(--surface-warm) 100%
+    );
+  }
+
   .home-card {
     border: 1px solid color-mix(in srgb, var(--brand-orange) 32%, transparent);
     border-radius: 1.25rem;
