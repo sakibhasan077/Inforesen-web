@@ -55,6 +55,11 @@ export function SmmFacebookShowcase() {
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="home-glow-divider mx-auto mt-16 w-full max-w-[76rem]"
+        />
       </div>
     </section>
   );

@@ -277,6 +277,20 @@
       100% 100%;
   }
 
+  .home-glow-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--brand-orange) 42%, transparent) 18%,
+      color-mix(in srgb, var(--brand-orange-light) 88%, transparent) 50%,
+      color-mix(in srgb, var(--brand-orange) 42%, transparent) 82%,
+      transparent 100%
+    );
+    box-shadow: 0 0 0.75rem
+      color-mix(in srgb, var(--brand-orange) 32%, transparent);
+  }
+
   .home-hero-orbit {
     background: radial-gradient(
       circle at 52% 50%,
