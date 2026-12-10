@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/navbar";
+import { GlobalGrowthSection } from "@/components/home/global-growth-section";
 import { HomeHero } from "@/components/home/home-hero";
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
       <Navbar />
       <main id="top">
         <HomeHero />
+        <GlobalGrowthSection />
       </main>
     </>
   );
