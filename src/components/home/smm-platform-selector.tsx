@@ -3,61 +3,80 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const platformRows = [
+type Platform = {
+  name: string;
+  icon: string;
+  href: string | null;
+};
+
+const platformRows: Platform[][] = [
   [
     {
       name: "Facebook",
       icon: "/images/platform-social-icon/platform-facebook.webp",
+      href: "https://www.facebook.com/",
     },
     {
       name: "Instagram",
       icon: "/images/platform-social-icon/platform-instagram.webp",
+      href: "https://www.instagram.com/",
     },
     {
       name: "YouTube",
       icon: "/images/platform-social-icon/platform-youtube.webp",
+      href: "https://www.youtube.com/",
     },
     {
       name: "LinkedIn",
       icon: "/images/platform-social-icon/platform-linkedin.webp",
+      href: "https://www.linkedin.com/",
     },
     {
       name: "X (Twitter)",
       icon: "/images/platform-social-icon/platform-x.webp",
+      href: "https://x.com/",
     },
     {
       name: "TikTok",
       icon: "/images/platform-social-icon/platform-tiktok.webp",
+      href: "https://www.tiktok.com/",
     },
   ],
   [
     {
       name: "Telegram",
       icon: "/images/platform-social-icon/platform-telegram.webp",
+      href: "https://telegram.org/",
     },
     {
       name: "Spotify",
       icon: "/images/platform-social-icon/platform-spotify.webp",
+      href: "https://www.spotify.com/",
     },
     {
       name: "SoundCloud",
       icon: "/images/platform-social-icon/platform-soundcloud.webp",
+      href: "https://soundcloud.com/",
     },
     {
       name: "Threads",
       icon: "/images/platform-social-icon/platform-threads.webp",
+      href: "https://www.threads.com/",
     },
     {
       name: "Discord",
       icon: "/images/platform-social-icon/platform-discord.webp",
+      href: "https://discord.com/",
     },
     {
       name: "Traffic",
       icon: "/images/platform-social-icon/platform-traffic.webp",
+      href: null,
     },
     {
       name: "Shopee",
       icon: "/images/platform-social-icon/platform-shopee.webp",
+      href: "https://shopee.com/",
     },
   ],
 ] as const;
@@ -84,19 +103,13 @@ export function SmmPlatformSelector() {
             >
               {platforms.map((platform) => {
                 const isSelected = selectedPlatform === platform.name;
-
-                return (
-                  <button
-                    aria-pressed={isSelected}
-                    className={`flex h-12 w-full min-h-0 items-center justify-center gap-1.5 rounded-sm px-1.5 text-[0.8125rem] font-medium transition-colors duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:gap-2 sm:px-2 sm:text-sm ${
-                      isSelected
-                        ? "home-primary-link"
-                        : "home-pattern-card border border-brand/35 text-foreground hover:border-brand/70 hover:text-brand"
-                    }`}
-                    key={platform.name}
-                    onClick={() => setSelectedPlatform(platform.name)}
-                    type="button"
-                  >
+                const className = `flex h-12 w-full min-h-0 items-center justify-center gap-1.5 rounded-sm px-1.5 text-[0.8125rem] font-medium transition-colors duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:gap-2 sm:px-2 sm:text-sm ${
+                  isSelected
+                    ? "home-primary-link"
+                    : "home-pattern-card border border-brand/35 text-foreground hover:border-brand/70 hover:text-brand"
+                }`;
+                const content = (
+                  <>
                     <Image
                       alt=""
                       aria-hidden="true"
@@ -107,6 +120,34 @@ export function SmmPlatformSelector() {
                       width={32}
                     />
                     <span className="whitespace-nowrap">{platform.name}</span>
+                  </>
+                );
+
+                if (platform.href) {
+                  return (
+                    <a
+                      aria-label={`${platform.name} (opens in a new tab)`}
+                      className={className}
+                      href={platform.href}
+                      key={platform.name}
+                      onClick={() => setSelectedPlatform(platform.name)}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <button
+                    aria-pressed={isSelected}
+                    className={className}
+                    key={platform.name}
+                    onClick={() => setSelectedPlatform(platform.name)}
+                    type="button"
+                  >
+                    {content}
                   </button>
                 );
               })}
