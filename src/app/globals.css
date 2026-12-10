@@ -233,6 +233,32 @@
     box-shadow: var(--shadow-card-token);
   }
 
+  .counter-stat-card {
+    --counter-glow-position: 0% 100%;
+
+    border: 1px solid
+      color-mix(in srgb, var(--brand-orange) 28%, var(--border-warm));
+    background:
+      radial-gradient(
+        ellipse at var(--counter-glow-position),
+        color-mix(in srgb, var(--brand-orange) 24%, transparent),
+        transparent 58%
+      ),
+      linear-gradient(
+        145deg,
+        var(--surface-warm) 0%,
+        var(--surface-raised) 56%,
+        var(--surface) 100%
+      );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--brand-orange) 8%, transparent),
+      0 0.5rem 1.5rem rgb(0 0 0 / 12%);
+  }
+
+  .counter-stat-card--glow-right {
+    --counter-glow-position: 100% 100%;
+  }
+
   .home-pattern-card {
     background-color: var(--pattern-card-start);
     background-image:
