@@ -2,6 +2,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { CounterStatisticsSection } from "@/components/home/counter-statistics-section";
 import { GlobalGrowthSection } from "@/components/home/global-growth-section";
 import { HomeHero } from "@/components/home/home-hero";
+import { HowItWorksSection } from "@/components/home/how-it-works-section";
 import SmmPanelServices from "@/components/home/smm-panel-services";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
         <GlobalGrowthSection />
         <CounterStatisticsSection />
         <SmmPanelServices></SmmPanelServices>
+        <HowItWorksSection />
       </main>
     </>
   );
