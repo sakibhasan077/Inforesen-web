@@ -10,9 +10,9 @@ Inforisen focuses on a professional user experience, modern visual design, smoot
 
 <!-- Replace with your actual deployed website URL and screenshots -->
 
-**Live Website:** [Add Live Website URL]
+**Live Website:** [Visit Live Website]( https://inforesen-web.vercel.app)
 
-**Project Screenshots:** Add screenshots of the homepage here.
+**Project Screenshots:** ![Homepage Screenshot](./public/images/web-home-page.png)
 
 ---
 
