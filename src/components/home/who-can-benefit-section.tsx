@@ -183,8 +183,8 @@ export function WhoCanBenefitSection() {
                       <span
                         className={
                           isOpen
-                            ? "font-heading text-[15.5px] font-semibold leading-[1.35] text-white sm:text-[16.5px]"
-                            : "font-heading text-[15px] font-semibold leading-[1.35] text-foreground transition-colors hover:text-brand sm:text-[15.5px]"
+                            ? "font-sans text-[20px] font-semibold leading-[1.35] text-white"
+                            : "font-sans text-[20px] font-semibold leading-[1.35] text-foreground transition-colors hover:text-brand"
                         }
                       >
                         {item.title}
