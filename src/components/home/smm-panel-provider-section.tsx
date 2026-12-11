@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DrawLine, StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 interface CountryTimelineItem {
   id: string;
@@ -163,15 +164,15 @@ export function SmmPanelProviderSection() {
 
         {/* Central Timeline — Four Alternating Country Cards */}
         <div className="relative mx-auto mt-12 max-w-[66rem] sm:mt-14">
-          <div className="flex flex-col">
+          <StaggerGrid className="flex flex-col" stagger={0.14}>
             {COUNTRY_TIMELINE_ITEMS.map((item, index) => {
               const isLeft = item.side === "left";
               const isFirst = index === 0;
               const isLast = index === COUNTRY_TIMELINE_ITEMS.length - 1;
 
               return (
+                <StaggerItem key={item.id}>
                 <div
-                  key={item.id}
                   className={`relative grid grid-cols-[1.25rem_1fr] items-center gap-3 py-3 md:grid-cols-[1fr_5rem_1fr] md:gap-0 md:py-0 ${
                     index > 0 ? "md:-mt-16 lg:-mt-20" : ""
                   }`}
@@ -179,16 +180,10 @@ export function SmmPanelProviderSection() {
                   {/* Mobile timeline node + exact center-to-center vertical spine + horizontal dotted connector */}
                   <div className="relative flex items-center justify-start self-stretch md:hidden">
                     {!isFirst ? (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-0 bottom-1/2 left-[0.4375rem] w-px -translate-x-1/2 bg-brand/75"
-                      />
+                      <DrawLine className="pointer-events-none absolute top-0 bottom-1/2 left-[0.4375rem] w-px -translate-x-1/2 bg-brand/75" />
                     ) : null}
                     {!isLast ? (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 bottom-0 left-[0.4375rem] w-px -translate-x-1/2 bg-brand/75"
-                      />
+                      <DrawLine className="pointer-events-none absolute top-1/2 bottom-0 left-[0.4375rem] w-px -translate-x-1/2 bg-brand/75" />
                     ) : null}
                     <span
                       aria-hidden="true"
@@ -208,16 +203,10 @@ export function SmmPanelProviderSection() {
                   {/* Desktop Center Node + exact center-to-center vertical spine + Horizontal Connector */}
                   <div className="relative hidden items-center justify-center self-stretch md:flex">
                     {!isFirst ? (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-0 bottom-1/2 left-1/2 w-px -translate-x-1/2 bg-brand/75"
-                      />
+                      <DrawLine className="pointer-events-none absolute top-0 bottom-1/2 left-1/2 w-px -translate-x-1/2 bg-brand/75" />
                     ) : null}
                     {!isLast ? (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 bottom-0 left-1/2 w-px -translate-x-1/2 bg-brand/75"
-                      />
+                      <DrawLine className="pointer-events-none absolute top-1/2 bottom-0 left-1/2 w-px -translate-x-1/2 bg-brand/75" />
                     ) : null}
                     {isLeft ? (
                       <span
@@ -248,9 +237,10 @@ export function SmmPanelProviderSection() {
                     ) : null}
                   </div>
                 </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
 
         {/* Bottom Summary Box */}

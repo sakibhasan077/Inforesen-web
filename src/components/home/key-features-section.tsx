@@ -160,7 +160,7 @@ export function KeyFeaturesSection() {
           >
             {features.map((feature) => (
               <SwiperSlide className="!h-auto" key={feature.id}>
-                <article className="flex h-full min-h-[16.5rem] flex-col rounded-2xl border border-brand/50 bg-gradient-to-br from-white via-[#fffaf6] to-[#fff3e8] p-7 shadow-[0_6px_24px_rgb(254_113_31/0.07)] transition-colors duration-200 hover:border-brand dark:border-brand/45 dark:from-[#24201e]/95 dark:via-[#1d1a18]/95 dark:to-[#171413]/95 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] dark:hover:border-brand/80 sm:p-8">
+                <article className="flex h-full min-h-[16.5rem] flex-col rounded-2xl border border-brand/50 bg-gradient-to-br from-white via-[#fffaf6] to-[#fff3e8] p-7 shadow-[0_6px_24px_rgb(254_113_31/0.07)] transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_12px_28px_rgb(254_113_31/0.12)] dark:border-brand/45 dark:from-[#24201e]/95 dark:via-[#1d1a18]/95 dark:to-[#171413]/95 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] dark:hover:border-brand/80 sm:p-8 motion-reduce:transform-none motion-reduce:transition-none">
                   {/* Small Square Icon Container */}
                   <div className="mb-6 flex size-14 items-center justify-center rounded-xl border border-brand/55 bg-surface-raised shadow-[inset_0_1px_4px_rgb(254_113_31/0.12)] dark:bg-[#171413] dark:shadow-[inset_0_2px_8px_rgb(0_0_0/0.6)]">
                     <Image

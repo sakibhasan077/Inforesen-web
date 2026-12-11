@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 const steps = [
   {
@@ -101,10 +102,10 @@ export function HowItWorksSection() {
         </div>
 
         {/* Card Grid — staggered two-column layout */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2">
           {steps.map((step) => (
+            <StaggerItem key={step.numeral}>
             <div
-              key={step.numeral}
               className="home-pattern-card relative rounded-2xl border border-brand/35 p-6"
             >
               {/* Roman Numeral Badge */}
@@ -138,8 +139,9 @@ export function HowItWorksSection() {
                 </div>
               </div>
             </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
         {/* Bottom CTA */}
         <div className="mt-12 flex justify-center">

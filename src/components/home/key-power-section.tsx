@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 interface KeyPowerCard {
   id: string;
@@ -178,10 +179,10 @@ export function KeyPowerSection() {
         </div>
 
         {/* 3x3 Feature Grid */}
-        <div className="mx-auto mt-12 grid max-w-[66rem] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="mx-auto mt-12 grid max-w-[66rem] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {keyPowerCards.map((card) => (
+            <StaggerItem key={card.id}>
             <article
-              key={card.id}
               className={`flex h-full flex-col rounded-xl border border-brand/25 p-6 shadow-[0_8px_24px_rgb(254_113_31/0.06)] transition-colors duration-200 hover:border-brand/60 dark:border-[#3c2416] dark:shadow-[0_12px_30px_rgb(0_0_0/0.45)] dark:hover:border-brand/55 sm:p-7 ${card.gradientClass}`}
             >
               {/* Square Icon Container */}
@@ -205,8 +206,9 @@ export function KeyPowerSection() {
                 {card.description}
               </p>
             </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
         {/* Bottom CTA */}
         <div className="mt-10 flex justify-center sm:mt-12">

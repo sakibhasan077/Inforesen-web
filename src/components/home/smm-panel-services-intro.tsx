@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Reveal } from "@/components/home/motion-effects";
 
 export function SmmPanelServicesIntro() {
   return (
@@ -7,7 +8,7 @@ export function SmmPanelServicesIntro() {
       className="bg-surface px-gutter py-14 text-center text-foreground sm:py-16 lg:py-20"
       id="services"
     >
-      <div className="home-container flex flex-col items-center">
+      <Reveal className="home-container flex flex-col items-center">
         <div aria-hidden="true" className="mb-3 h-[1.875rem] w-[6.125rem]">
           <Image
             alt=""
@@ -44,7 +45,7 @@ export function SmmPanelServicesIntro() {
           our panel to grow their follower base, increase engagement, and drive
           conversions without overspending on social media marketing.
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }

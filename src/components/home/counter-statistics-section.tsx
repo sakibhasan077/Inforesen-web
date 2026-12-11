@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedCounterValue } from "@/components/home/animated-counter-value";
+import { StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 const statistics = [
   {
@@ -70,17 +71,19 @@ export function CounterStatisticsSection() {
       </div>
 
       <div className="home-container relative z-10">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+        <StaggerGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
           {statistics.map((statistic, index) => (
-            <article
-              className={`counter-stat-card counter-stat-card--glow-${statistic.glow} flex min-h-48 flex-col items-center justify-center rounded-lg px-4 py-6 text-center ${
+            <StaggerItem
+              className={
                 index === 4
                   ? "xl:col-start-2"
                   : index === 5
                     ? "xl:col-start-3"
-                    : ""
-              }`}
+                    : undefined
+              }
               key={statistic.label}
+            ><article
+              className={`counter-stat-card counter-stat-card--glow-${statistic.glow} flex min-h-48 flex-col items-center justify-center rounded-lg px-4 py-6 text-center`}
             >
               <Image
                 alt=""
@@ -97,9 +100,9 @@ export function CounterStatisticsSection() {
               <p className="mt-1 font-sans text-2xl font-bold text-brand-warm md:text-[1.625rem]">
                 <AnimatedCounterValue value={statistic.value} />
               </p>
-            </article>
+            </article></StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
         <div className="mt-14 flex justify-center">
           <Link

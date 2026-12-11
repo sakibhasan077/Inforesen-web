@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
+import { Float, Reveal } from "@/components/home/motion-effects";
 
 export function AffiliateChildPanelSection() {
   return (
@@ -25,7 +26,7 @@ export function AffiliateChildPanelSection() {
       <div className="home-container relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 xl:gap-14">
           {/* Left Column: Affiliate & Child Panel Content */}
-          <div className="flex flex-col items-start text-left">
+          <Reveal className="flex flex-col items-start text-left">
             {/* Sparkles */}
             <div aria-hidden="true" className="mb-3 h-[1.875rem] w-[6.125rem]">
               <Image
@@ -81,10 +82,10 @@ export function AffiliateChildPanelSection() {
                 Sign Up for Free
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Affiliate & Child Panel Illustration */}
-          <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:max-w-[31rem] xl:max-w-[33rem]">
+          <Float className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:max-w-[31rem] xl:max-w-[33rem]">
             <Image
               alt="Affiliate and Child Panel partner illustration showing referral network and control panel"
               className="h-auto w-full object-contain"
@@ -93,7 +94,7 @@ export function AffiliateChildPanelSection() {
               src="/images/Affiliate-image.png"
               width={557}
             />
-          </div>
+          </Float>
         </div>
       </div>
     </section>

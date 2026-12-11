@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
+import { Float, Pulse, Reveal } from "@/components/home/motion-effects";
 
 export function HomeHero() {
   return (
@@ -8,9 +9,9 @@ export function HomeHero() {
       aria-labelledby="home-hero-title"
       className="home-hero-surface relative isolate overflow-hidden"
     >
-      <div
-        aria-hidden="true"
+      <Pulse
         className="pointer-events-none absolute inset-0 overflow-hidden"
+        minOpacity={0.96}
       >
         <Image
           src="/images/hero-bg-light.webp"
@@ -31,10 +32,10 @@ export function HomeHero() {
           sizes="(max-width: 639px) 170vw, (max-width: 1023px) 130vw, 100vw"
           className="absolute left-1/2 top-0 hidden h-auto w-[170vw] max-w-[120rem] -translate-x-1/2 dark:block sm:w-[130vw] lg:w-full"
         />
-      </div>
+      </Pulse>
 
       <div className="home-container relative z-10 grid items-center gap-8 py-14 sm:py-16 md:min-h-[calc(100svh-4.75rem)] md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-4 md:py-8 lg:min-h-[calc(100svh-5.5rem)] xl:min-h-[calc(100svh-5.5rem)] xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:gap-2">
-        <div className="relative z-10 max-w-[36rem]">
+        <Reveal className="relative z-10 max-w-[36rem]">
           <span className="inline-flex rounded-md border border-brand/40 bg-surface-raised px-3 py-1.5 text-[0.7rem] font-semibold tracking-[0.14em] text-brand-warm sm:text-xs">
             WORLD&apos;S #1 SMM PANEL
           </span>
@@ -62,9 +63,9 @@ export function HomeHero() {
               Create An Account
             </Link>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="relative mx-auto aspect-[730/754] w-full max-w-[46rem] xl:-mr-4">
+        <Float className="relative mx-auto aspect-[730/754] w-full max-w-[46rem] xl:-mr-4">
           <Image
             src="/images/hero-image-light.png"
             alt="Social media growth dashboard with a creator, analytics, and platform icons"
@@ -81,7 +82,7 @@ export function HomeHero() {
             sizes="(max-width: 1279px) calc(100vw - 2.5rem), (max-width: 1535px) 48vw, 46rem"
             className="hidden object-contain dark:block"
           />
-        </div>
+        </Float>
       </div>
     </section>
   );

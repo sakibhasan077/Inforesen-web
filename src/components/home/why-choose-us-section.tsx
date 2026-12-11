@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
+import { StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 interface RatingPlatform {
   id: string;
@@ -99,16 +100,16 @@ export function WhyChooseUsSection() {
         </div>
 
         {/* Three Equal Rating Cards */}
-        <div className="mx-auto mt-11 grid max-w-[66rem] grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3 lg:gap-7">
+        <StaggerGrid className="mx-auto mt-11 grid max-w-[66rem] grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3 lg:gap-7">
           {ratingPlatforms.map((platform) => (
+            <StaggerItem key={platform.id}>
             <div
               className="relative isolate flex min-h-[176px] flex-col items-center justify-center overflow-hidden rounded-[14px] border border-brand/30 bg-white/80 px-6 py-9 shadow-[0_14px_36px_rgba(15,15,15,0.06)] backdrop-blur-[2px] sm:min-h-[192px] dark:border-[#F6813B]/35 dark:bg-[rgb(14_9_6/0.52)] dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]"
-              key={platform.id}
             >
               <Image
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-55 dark:opacity-70"
+                className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-55 dark:opacity-70"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 src="/images/why-choose-images/why-choose-card-shadow-group.png"
@@ -140,8 +141,9 @@ export function WhyChooseUsSection() {
                 ))}
               </div>
             </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

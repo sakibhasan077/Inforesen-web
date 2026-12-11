@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 interface BlogPost {
   id: string;
@@ -102,14 +103,15 @@ export function BlogSection() {
         </div>
 
         {/* Three Equal-Width Blog Cards */}
-        <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {BLOG_POSTS.map((post) => (
-            <article className="flex flex-col" key={post.id}>
+            <StaggerItem key={post.id}>
+            <article className="flex flex-col">
               {/* Thumbnail */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand/15 bg-surface-raised dark:border-white/10">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand/15 bg-surface-raised dark:border-white/10">
                 <Image
                   alt={post.imageAlt}
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   src={post.image}
@@ -145,8 +147,9 @@ export function BlogSection() {
                 </Link>
               </div>
             </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
         {/* Bottom CTA */}
         <div className="mt-12 flex justify-center">

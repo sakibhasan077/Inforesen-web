@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
+import { Float, Reveal } from "@/components/home/motion-effects";
 
 export function StoryBehindSection() {
   return (
@@ -25,7 +26,7 @@ export function StoryBehindSection() {
       <div className="home-container relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 xl:gap-14">
           {/* Left Column: Story Content */}
-          <div className="flex flex-col items-start text-left">
+          <Reveal className="flex flex-col items-start text-left">
             {/* Sparkles */}
             <div aria-hidden="true" className="mb-3 h-[1.875rem] w-[6.125rem]">
               <Image
@@ -87,10 +88,10 @@ export function StoryBehindSection() {
                 Sign Up for Free
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Bitcoin Illustration */}
-          <div className="relative mx-auto w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[36rem] xl:max-w-[38rem]">
+          <Float className="relative mx-auto w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[36rem] xl:max-w-[38rem]">
             <Image
               alt="Inforisen trusted SMM panel illustration with Bitcoin emblem and concentric orange rings"
               className="h-auto w-full object-contain"
@@ -99,7 +100,7 @@ export function StoryBehindSection() {
               src="/images/benifit.png"
               width={1278}
             />
-          </div>
+          </Float>
         </div>
       </div>
     </section>

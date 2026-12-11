@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Pulse, Reveal } from "@/components/home/motion-effects";
 
 const sparkles = [
   "left-[3%] top-[10%] size-2 lg:left-[52%] lg:top-[8%] lg:size-2.5",
@@ -23,19 +24,20 @@ export function GlobalGrowthSection() {
         className="pointer-events-none absolute inset-0"
       >
         {sparkles.map((className) => (
-          <Image
-            alt=""
-            aria-hidden="true"
-            className={`absolute opacity-60 dark:opacity-40 ${className}`}
-            height={56}
-            key={className}
-            src="/images/streamline_star-2-solid.png"
-            width={56}
-          />
+          <Pulse className={`pointer-events-none absolute ${className}`} key={className}>
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full opacity-60 dark:opacity-40"
+              height={56}
+              src="/images/streamline_star-2-solid.png"
+              width={56}
+            />
+          </Pulse>
         ))}
       </div>
 
-      <div className="home-container relative z-10 grid items-start gap-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
+      <Reveal className="home-container relative z-10 grid items-start gap-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
         <div className="max-w-[40rem]">
           <span className="inline-flex rounded-md border border-brand/40 bg-surface-raised px-3 py-1.5 text-[0.7rem] font-semibold tracking-[0.14em] text-brand-warm sm:text-xs">
             Global Leader in SMM
@@ -64,7 +66,7 @@ export function GlobalGrowthSection() {
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

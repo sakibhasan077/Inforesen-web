@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const paymentLogos = [
   // Top ring (cx=700, cy=105, rx=300, ry=158): Amex (160°), Rocket (90°), Mastercard (20°)
@@ -72,6 +73,8 @@ const orbitalDots = [
 ];
 
 export function PaymentMethodsSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       aria-labelledby="payment-methods-title"
@@ -153,31 +156,61 @@ export function PaymentMethodsSection() {
             viewBox="0 0 1400 500"
           >
             <defs>
-              <linearGradient id="orbit-fill-dark-3" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-fill-dark-3"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#000000" stopOpacity="0" />
                 <stop offset="32%" stopColor="#140b06" stopOpacity="0.45" />
                 <stop offset="72%" stopColor="#26150b" stopOpacity="0.78" />
                 <stop offset="100%" stopColor="#351d0f" stopOpacity="0.86" />
               </linearGradient>
-              <linearGradient id="orbit-fill-dark-2" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-fill-dark-2"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#000000" stopOpacity="0" />
                 <stop offset="30%" stopColor="#170c06" stopOpacity="0.52" />
                 <stop offset="72%" stopColor="#2c180c" stopOpacity="0.82" />
                 <stop offset="100%" stopColor="#3d2211" stopOpacity="0.88" />
               </linearGradient>
-              <linearGradient id="orbit-fill-dark-1" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-fill-dark-1"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#000000" stopOpacity="0" />
                 <stop offset="28%" stopColor="#1a0e07" stopOpacity="0.58" />
                 <stop offset="72%" stopColor="#331c0e" stopOpacity="0.84" />
                 <stop offset="100%" stopColor="#462714" stopOpacity="0.9" />
               </linearGradient>
-              <linearGradient id="orbit-stroke-dark" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-stroke-dark"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#ffb078" stopOpacity="0" />
                 <stop offset="38%" stopColor="#ffb078" stopOpacity="0.06" />
                 <stop offset="78%" stopColor="#ffc99e" stopOpacity="0.28" />
                 <stop offset="100%" stopColor="#ffe1c7" stopOpacity="0.48" />
               </linearGradient>
-              <filter id="orbit-dot-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <filter
+                id="orbit-dot-glow"
+                x="-100%"
+                y="-100%"
+                width="300%"
+                height="300%"
+              >
                 <feGaussianBlur stdDeviation="2.5" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
@@ -239,25 +272,49 @@ export function PaymentMethodsSection() {
             viewBox="0 0 1400 500"
           >
             <defs>
-              <linearGradient id="orbit-fill-light-3" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-fill-light-3"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#fffaf6" stopOpacity="0" />
                 <stop offset="35%" stopColor="#fff2e6" stopOpacity="0.45" />
                 <stop offset="78%" stopColor="#ffe5cf" stopOpacity="0.72" />
                 <stop offset="100%" stopColor="#ffd9ba" stopOpacity="0.82" />
               </linearGradient>
-              <linearGradient id="orbit-fill-light-2" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-fill-light-2"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#fffaf6" stopOpacity="0" />
                 <stop offset="32%" stopColor="#ffefe0" stopOpacity="0.5" />
                 <stop offset="78%" stopColor="#ffdfc4" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#ffd1ab" stopOpacity="0.84" />
               </linearGradient>
-              <linearGradient id="orbit-fill-light-1" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-fill-light-1"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#fffaf6" stopOpacity="0" />
                 <stop offset="30%" stopColor="#ffebd9" stopOpacity="0.55" />
                 <stop offset="78%" stopColor="#ffd8b8" stopOpacity="0.78" />
                 <stop offset="100%" stopColor="#ffc89c" stopOpacity="0.86" />
               </linearGradient>
-              <linearGradient id="orbit-stroke-light" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient
+                id="orbit-stroke-light"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
                 <stop offset="0%" stopColor="#fe711f" stopOpacity="0" />
                 <stop offset="38%" stopColor="#fe711f" stopOpacity="0.1" />
                 <stop offset="78%" stopColor="#fe711f" stopOpacity="0.32" />
@@ -310,8 +367,19 @@ export function PaymentMethodsSection() {
           </svg>
 
           {/* Payment logo badges */}
-          {paymentLogos.map((logo) => (
-            <div
+          {paymentLogos.map((logo, index) => (
+            <motion.div
+              animate={reduceMotion ? undefined : { x: [0, 4, 0, -4, 0] }}
+              transition={
+                reduceMotion
+                  ? undefined
+                  : {
+                      duration: 4.8 + (index % 4) * 0.55,
+                      delay: index * 0.23,
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                    }
+              }
               key={logo.id}
               style={logo.style}
               className="absolute flex size-7.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_4px_14px_rgb(254_113_31/0.16)] ring-1 ring-black/8 sm:size-11 md:size-13 lg:size-14 dark:shadow-[0_0_22px_rgb(255_255_255/0.24),0_6px_16px_rgb(0_0_0/0.65)] dark:ring-white/25"
@@ -323,7 +391,7 @@ export function PaymentMethodsSection() {
                 src={logo.src}
                 width={40}
               />
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

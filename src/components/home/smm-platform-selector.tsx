@@ -103,7 +103,7 @@ export function SmmPlatformSelector() {
             >
               {platforms.map((platform) => {
                 const isSelected = selectedPlatform === platform.name;
-                const className = `flex h-12 w-full min-h-0 items-center justify-center gap-1.5 rounded-sm px-1.5 text-[0.8125rem] font-medium transition-colors duration-200 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:gap-2 sm:px-2 sm:text-sm ${
+                const className = `flex h-12 w-full min-h-0 items-center justify-center gap-1.5 rounded-sm px-1.5 text-[0.8125rem] font-medium transition-[color,border-color,background-color,transform] duration-200 hover:scale-[1.015] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:gap-2 sm:px-2 sm:text-sm motion-reduce:transform-none ${
                   isSelected
                     ? "home-primary-link"
                     : "home-pattern-card border border-brand/35 text-foreground hover:border-brand/70 hover:text-brand"

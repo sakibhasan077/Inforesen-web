@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { StaggerGrid, StaggerItem } from "@/components/home/motion-effects";
 
 interface GatewayTile {
   name: string;
@@ -87,11 +88,13 @@ export function PaymentGatewayLogosSection() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+          <StaggerGrid className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {PAY_STATION_TILES.map((tile, index) => (
-              <PaymentTile key={`paystation-${tile.name}-${index}`} tile={tile} />
+              <StaggerItem key={`paystation-${tile.name}-${index}`}>
+                <PaymentTile tile={tile} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
 
         {/* Second Group: Pay With EPS (2x7) */}
@@ -107,11 +110,13 @@ export function PaymentGatewayLogosSection() {
             />
           </div>
 
-          <div className="grid grid-cols-2 pt-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <StaggerGrid className="grid grid-cols-2 pt-3 gap-3 sm:grid-cols-4 lg:grid-cols-7" delayChildren={0.08} stagger={0.045}>
             {EPS_TILES.map((tile, index) => (
-              <PaymentTile key={`eps-${tile.name}-${index}`} tile={tile} />
+              <StaggerItem key={`eps-${tile.name}-${index}`}>
+                <PaymentTile tile={tile} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </div>
     </section>

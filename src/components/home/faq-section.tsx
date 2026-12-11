@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import { Reveal } from "@/components/home/motion-effects";
 
 interface FaqItem {
   id: string;
@@ -85,7 +86,7 @@ export function FaqSection() {
       <div className="home-container relative z-10">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 xl:gap-16">
           {/* Left Column: Introduction */}
-          <div className="flex flex-col items-start text-left lg:pt-4">
+          <Reveal className="flex flex-col items-start text-left lg:pt-4">
             {/* Sparkles */}
             <div aria-hidden="true" className="mb-3 h-[1.875rem] w-[6.125rem]">
               <Image
@@ -135,7 +136,7 @@ export function FaqSection() {
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Interactive Accordion */}
           <div className="w-full">

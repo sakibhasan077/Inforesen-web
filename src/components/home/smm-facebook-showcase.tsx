@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/home/motion-effects";
 
 export function SmmFacebookShowcase() {
   return (
@@ -9,7 +10,7 @@ export function SmmFacebookShowcase() {
       className="bg-surface px-gutter pb-16"
     >
       <div className="home-container">
-        <article className="home-pattern-card mx-auto grid w-full max-w-[76rem] items-center gap-6 overflow-hidden rounded-2xl border border-brand/35 p-4 sm:p-6 lg:min-h-[27rem] lg:grid-cols-2 lg:gap-0 lg:px-3 lg:py-0">
+        <Reveal className="home-pattern-card mx-auto grid w-full max-w-[76rem] items-center gap-6 overflow-hidden rounded-2xl border border-brand/35 p-4 sm:p-6 lg:min-h-[27rem] lg:grid-cols-2 lg:gap-0 lg:px-3 lg:py-0">
           <div className="flex justify-center lg:items-center">
             <Image
               alt="A creator with a Facebook symbol, target, and rocket"
@@ -44,7 +45,7 @@ export function SmmFacebookShowcase() {
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-        </article>
+        </Reveal>
 
         <div className="mt-12 flex justify-center">
           <Link

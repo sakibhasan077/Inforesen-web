@@ -191,6 +191,7 @@ export function TestimonialSection() {
             }}
             slidesPerView={1}
             spaceBetween={16}
+            speed={500}
           >
             {testimonials.map((item, idx) => {
               const isCenteredVisible =
