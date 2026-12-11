@@ -10,6 +10,7 @@ import { PaymentMethodsSection } from "@/components/home/payment-methods-section
 import { StoryBehindSection } from "@/components/home/story-behind-section";
 import { WhoCanBenefitSection } from "@/components/home/who-can-benefit-section";
 import { WhyChooseUsSection } from "@/components/home/why-choose-us-section";
+import { TestimonialSection } from "@/components/home/testimonial-section";
 import SmmPanelServices from "@/components/home/smm-panel-services";
 
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
         <WhoCanBenefitSection />
         <AffiliateChildPanelSection />
         <WhyChooseUsSection />
+        <TestimonialSection />
       </main>
     </>
   );
