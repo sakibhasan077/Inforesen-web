@@ -7,6 +7,7 @@ import { KeyFeaturesSection } from "@/components/home/key-features-section";
 import { KeyPowerSection } from "@/components/home/key-power-section";
 import { PaymentMethodsSection } from "@/components/home/payment-methods-section";
 import { StoryBehindSection } from "@/components/home/story-behind-section";
+import { WhoCanBenefitSection } from "@/components/home/who-can-benefit-section";
 import SmmPanelServices from "@/components/home/smm-panel-services";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <KeyFeaturesSection />
         <StoryBehindSection />
         <KeyPowerSection />
+        <WhoCanBenefitSection />
       </main>
     </>
   );
