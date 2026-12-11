@@ -3,6 +3,7 @@ import { CounterStatisticsSection } from "@/components/home/counter-statistics-s
 import { GlobalGrowthSection } from "@/components/home/global-growth-section";
 import { HomeHero } from "@/components/home/home-hero";
 import { HowItWorksSection } from "@/components/home/how-it-works-section";
+import { PaymentMethodsSection } from "@/components/home/payment-methods-section";
 import SmmPanelServices from "@/components/home/smm-panel-services";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <CounterStatisticsSection />
         <SmmPanelServices></SmmPanelServices>
         <HowItWorksSection />
+        <PaymentMethodsSection />
       </main>
     </>
   );
