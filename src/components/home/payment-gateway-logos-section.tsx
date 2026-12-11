@@ -73,16 +73,16 @@ export function PaymentGatewayLogosSection() {
       className="relative isolate overflow-hidden bg-background py-12 text-foreground dark:bg-[#050404] sm:py-16"
       id="payment-gateways"
     >
-      <div className="home-container relative z-10 space-y-12">
+      <div className="home-container relative z-10 space-y-18">
         {/* First Group: Verified by Pay Station (2x8) */}
         <div className="relative rounded-2xl border border-brand/35 bg-surface-raised/80 px-5 pt-9 pb-6 dark:border-[#9e5225]/55 dark:bg-[#080605] sm:px-7 sm:pt-10 sm:pb-7">
-          <div className="absolute -top-6 left-6 flex flex-col items-start gap-0.5 rounded-md bg-background px-3 py-1 dark:bg-[#050404]">
-            <span className="font-sans text-[10.5px] font-semibold leading-none text-foreground">
+          <div className="absolute -top-13 left-6 flex flex-col items-start gap-0.5 rounded-md bg-background px-3 py-1 dark:bg-[#050404]">
+            <span className="font-sans text-[16px] font-semibold leading-none text-foreground">
               Verified by
             </span>
             <img
               alt="Pay Station"
-              className="mt-0.5 h-6 w-auto object-contain"
+              className=" h-12 w-auto object-contain"
               src="/images/pay-station/pay.png"
             />
           </div>
@@ -95,19 +95,19 @@ export function PaymentGatewayLogosSection() {
         </div>
 
         {/* Second Group: Pay With EPS (2x7) */}
-        <div className="relative rounded-2xl border border-brand/35 bg-surface-raised/80 px-5 pt-8 pb-6 dark:border-[#9e5225]/55 dark:bg-[#080605] sm:px-7 sm:pt-9 sm:pb-7">
-          <div className="absolute -top-4 left-6 flex items-center gap-2.5 rounded-md bg-background px-3 py-0.5 dark:bg-[#050404]">
-            <span className="font-sans text-[15px] font-medium leading-none text-text-muted">
+        <div className="relative rounded-2xl border border-brand/35 bg-surface-raised/80 px-5 mt-4 pt-8 pb-6 dark:border-[#9e5225]/55 dark:bg-[#080605] sm:px-7 sm:pt-9 sm:pb-7">
+          <div className="absolute -top-13 left-6 flex items-center gap-2.5 rounded-md bg-background px-3 py-0.5 dark:bg-[#050404]">
+            <span className="font-sans mt-5 text-[#0D6B4F] text-[30px] leading-none font-bold">
               Pay With
             </span>
             <img
               alt="EPS Easy Payment System"
-              className="h-6 w-auto object-contain"
+              className="h-20 w-auto object-contain"
               src="/images/pay-station/EPS.png"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="grid grid-cols-2 pt-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {EPS_TILES.map((tile, index) => (
               <PaymentTile key={`eps-${tile.name}-${index}`} tile={tile} />
             ))}

@@ -125,7 +125,7 @@ export function BlogSection() {
               </time>
 
               {/* Title */}
-              <h3 className="mt-2 font-heading text-[16.5px] font-bold leading-[1.4] text-foreground sm:text-[17.5px]">
+              <h3 className="mt-2 font-sans text-[16.5px] font-bold leading-[1.4] text-foreground sm:text-[17.5px]">
                 {post.title}
               </h3>
 

@@ -62,11 +62,11 @@ export function FaqSection() {
   return (
     <section
       aria-labelledby="faq-section-title"
-      className="relative isolate overflow-hidden bg-background py-16 text-foreground sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden  py-16 text-white sm:py-20 lg:py-24 bg-[url('/images/FAQ-bg.png')] bg-cover bg-center"
       id="faq"
     >
       {/* Section Background Image + Theme-Aware Scrim */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
@@ -80,7 +80,7 @@ export function FaqSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background dark:from-[#040404]/90 dark:via-black/45 dark:to-[#040404]/95" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-black/50 via-black/35 to-black/75 dark:block" />
-      </div>
+      </div> */}
 
       <div className="home-container relative z-10">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 xl:gap-16">
@@ -116,11 +116,12 @@ export function FaqSection() {
             >
               <span className="text-brand">Most Asked Questions</span>
               <br />
-              On Our SMM Panel
+              <span className="text-[#F7F2F2]">On Our SMM Panel</span>
+
             </h2>
 
             {/* Subtitle */}
-            <p className="mt-4 max-w-[22.5rem] font-sans text-[13.5px] font-medium leading-[1.68] text-text-muted sm:text-[14px]">
+            <p className="mt-4 max-w-[22.5rem] font-sans text-[13.5px] font-medium leading-[1.68] text-[#D2D2D2] sm:text-[14px]">
               See our answers to the most asked questions about SMM panels.
             </p>
 
@@ -167,7 +168,7 @@ export function FaqSection() {
                         className={
                           isOpen
                             ? "font-sans text-[17px] font-semibold leading-[1.35] text-white sm:text-[18px]"
-                            : "font-sans text-[16px] font-semibold leading-[1.35] text-foreground transition-colors hover:text-brand sm:text-[17px]"
+                            : "font-sans text-[16px] font-semibold leading-[1.35] text-[#F7F2F2]  transition-colors  sm:text-[17px]"
                         }
                       >
                         {item.question}
