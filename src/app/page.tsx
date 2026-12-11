@@ -16,6 +16,7 @@ import { SmmPanelProviderSection } from "@/components/home/smm-panel-provider-se
 import { FaqSection } from "@/components/home/faq-section";
 import { BlogSection } from "@/components/home/blog-section";
 import { PaymentGatewayLogosSection } from "@/components/home/payment-gateway-logos-section";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export default function Home() {
   return (
@@ -40,6 +41,7 @@ export default function Home() {
         <BlogSection />
         <PaymentGatewayLogosSection />
       </main>
+      <SiteFooter />
     </>
   );
 }
