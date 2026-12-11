@@ -15,6 +15,7 @@ import SmmPanelServices from "@/components/home/smm-panel-services";
 import { SmmPanelProviderSection } from "@/components/home/smm-panel-provider-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { BlogSection } from "@/components/home/blog-section";
+import { PaymentGatewayLogosSection } from "@/components/home/payment-gateway-logos-section";
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
         <SmmPanelProviderSection></SmmPanelProviderSection>
         <FaqSection />
         <BlogSection />
+        <PaymentGatewayLogosSection />
       </main>
     </>
   );
