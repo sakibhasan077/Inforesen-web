@@ -13,6 +13,8 @@ import { WhyChooseUsSection } from "@/components/home/why-choose-us-section";
 import { TestimonialSection } from "@/components/home/testimonial-section";
 import SmmPanelServices from "@/components/home/smm-panel-services";
 import { SmmPanelProviderSection } from "@/components/home/smm-panel-provider-section";
+import { FaqSection } from "@/components/home/faq-section";
+import { BlogSection } from "@/components/home/blog-section";
 
 export default function Home() {
   return (
@@ -33,6 +35,8 @@ export default function Home() {
         <WhyChooseUsSection />
         <TestimonialSection />
         <SmmPanelProviderSection></SmmPanelProviderSection>
+        <FaqSection />
+        <BlogSection />
       </main>
     </>
   );
