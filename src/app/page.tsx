@@ -4,6 +4,7 @@ import { GlobalGrowthSection } from "@/components/home/global-growth-section";
 import { HomeHero } from "@/components/home/home-hero";
 import { HowItWorksSection } from "@/components/home/how-it-works-section";
 import { KeyFeaturesSection } from "@/components/home/key-features-section";
+import { KeyPowerSection } from "@/components/home/key-power-section";
 import { PaymentMethodsSection } from "@/components/home/payment-methods-section";
 import { StoryBehindSection } from "@/components/home/story-behind-section";
 import SmmPanelServices from "@/components/home/smm-panel-services";
@@ -21,6 +22,7 @@ export default function Home() {
         <PaymentMethodsSection />
         <KeyFeaturesSection />
         <StoryBehindSection />
+        <KeyPowerSection />
       </main>
     </>
   );
